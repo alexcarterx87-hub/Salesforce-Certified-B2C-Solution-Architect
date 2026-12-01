@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="What separates an experienced Salesforce B2C Commerce developer from a Salesforce Solution Architect? Explore the technical, strategic, and architectural differences." />
+  <title>What Separates a Good B2C Developer From a Salesforce Solution Architect?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #172033; --muted: #68748a; --blue: #1769e0; --pale: #edf4ff;
+      --line: #e6ebf2; --paper: #fff; --canvas: #f5f7fb; --navy: #101827;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font-family: "DM Sans", sans-serif; line-height: 1.78; }
+    a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #0c4eb0; }
+    .topbar { background: var(--navy); color: #fff; }
+    .topbar-inner { max-width: 1120px; margin: auto; padding: 17px 24px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .brand { font: 800 15px "Manrope", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .brand span { color: #72a9ff; }
+    .top-note { color: #aebbd0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .hero { background: radial-gradient(circle at 82% 20%, rgba(49,119,226,.34), transparent 31%), linear-gradient(125deg, #101827 0%, #172c4d 100%); color: white; padding: 82px 24px 92px; }
+    .hero-inner { max-width: 920px; margin: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #a9caff; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 24px; height: 2px; background: #69a4ff; }
+    h1 { max-width: 850px; margin: 22px 0 22px; font: 800 clamp(36px, 6vw, 62px)/1.12 "Manrope", sans-serif; letter-spacing: -.045em; }
+    .hero-desc { max-width: 720px; color: #c4d0e2; font-size: 18px; line-height: 1.7; }
+    .hero-meta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .pill { border: 1px solid rgba(255,255,255,.2); color: #dce8f8; border-radius: 30px; padding: 7px 13px; font-size: 12px; }
+    .layout { max-width: 1120px; margin: -34px auto 80px; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; align-items: start; }
+    article { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: clamp(26px, 5vw, 58px); box-shadow: 0 18px 55px rgba(21,39,69,.07); }
+    article p { margin: 0 0 23px; font-size: 16px; color: #39465a; }
+    article h2 { margin: 48px 0 18px; font: 800 clamp(23px, 3vw, 30px)/1.28 "Manrope", sans-serif; letter-spacing: -.025em; color: #15223a; }
+    article h2:first-of-type { margin-top: 38px; }
+    article h3 { margin: 30px 0 14px; font: 700 20px/1.35 "Manrope", sans-serif; }
+    article ul { margin: -4px 0 24px; padding-left: 24px; color: #39465a; }
+    article li { padding-left: 5px; margin: 9px 0; }
+    .intro { font-size: 18px; line-height: 1.85; color: #34435a; }
+    .article-rule { height: 1px; background: var(--line); margin: 34px 0; }
+    aside { position: sticky; top: 24px; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 23px; box-shadow: 0 12px 35px rgba(21,39,69,.05); }
+    aside h3 { margin: 0 0 14px; font: 800 13px "Manrope", sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+    aside a { display: block; padding: 9px 0; color: #526178; font-size: 13px; line-height: 1.45; text-decoration: none; border-bottom: 1px solid #f0f2f6; }
+    aside a:hover { color: var(--blue); }
+    .side-cta { margin-top: 20px; padding: 17px; border-radius: 12px; background: var(--pale); }
+    .side-cta strong { display: block; color: #163c76; font: 700 14px "Manrope", sans-serif; line-height: 1.4; }
+    .side-cta p { margin: 8px 0 12px; color: #536984; font-size: 12px; line-height: 1.6; }
+    .side-cta a { display: inline-block; border: 0; color: #fff; background: var(--blue); padding: 8px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; }
+    footer { background: #101827; color: #9eacc0; text-align: center; padding: 28px 20px; font-size: 12px; }
+    @media (max-width: 850px) { .layout { grid-template-columns: 1fr; margin-top: -28px; } aside { position: static; order: -1; } aside nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } .side-cta { display: none; } }
+    @media (max-width: 560px) { .top-note { display: none; } .hero { padding: 62px 22px 72px; } .layout { padding: 0 13px; } article { padding: 25px 21px; border-radius: 14px; } aside nav { grid-template-columns: 1fr; } article p, article li { font-size: 15px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Commerce<span>Brief</span></div>
+      <div class="top-note">Salesforce · Architecture · Development</div>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Salesforce B2C Commerce</div>
+      <h1>What Separates a Good B2C Developer From a Salesforce Solution Architect?</h1>
+      <div class="hero-desc">The shift from implementing individual features to designing solutions that scale, integrate, and evolve with the business.</div>
+      <div class="hero-meta"><span class="pill">Architecture &amp; Strategy</span><span class="pill">B2C Commerce</span><span class="pill">Career Development</span></div>
+    </div>
+  </section>
+  <main class="layout">
+    <article>
+      <p class="intro">Most experienced Salesforce B2C Commerce developers can build a checkout customization, wire up a custom job, or track down a slow controller. Those skills are valuable, and they are the foundation of everything that follows. But there is a difference between building a feature that works and designing a solution that keeps working as traffic grows, systems multiply, and business priorities shift. That difference is what the <a href="https://www.study4exam.com/salesforce/info/b2c-solution-architect" target="_blank" rel="noopener noreferrer">Salesforce Certified B2C Solution Architect</a> path is really about, and it is worth understanding even if certification is still a few steps away.</p>
+
+      <h2 id="bigger-picture">Beyond Coding: Understanding the Bigger Picture of Salesforce B2C Commerce Architecture</h2>
+      <p>The developer looks at a task first: "Implement this promotion algorithm, solve this problem with the cart, develop this component." The architect looks at another question: "Why do we need this, and what does it affect?"</p>
+      <p>Salesforce B2C Commerce architecture cannot be limited by only storefront itself. It consists of a product catalog data source, the order management process, payment and tax providers, search functionality, customer data platform, fulfillment process, and teams supporting all of those components. The architect looks at the whole picture and considers how any decision affects other components.</p>
+      <p>Let's consider such a minor task as implementation of displaying real-time inventory of products on the page. For a developer, it sounds like an API request. For an architect, it sounds like a dependency on the external inventory system, increased risk of a high load time on the page in peak time, and a problem with handling the situation if this system is offline. Code implementation is not the problem for an architect.</p>
+
+      <h2 id="responsibilities">B2C Developer vs Solution Architect: How Their Responsibilities Differ</h2>
+      <p>The difference between the B2C developer and the B2C solution architect has nothing to do with hierarchy or importance. Good architects need good developers, and a good architecture depends on people capable of implementing it. The distinction lies in the scale and responsibility.</p>
+      <p>B2C developers deal with coding, customization, debugging and integration of third party solutions and components, translating requirements into functioning cartridges, templates, hooks and other components, knowing the platform peculiarities inside out. Their responsibility is the quality of what they create.</p>
+      <p>B2C architects do that job on the next level. They form technical design before development, make choices from alternative approaches and document them, spending much time working with stakeholders to understand their goals and explain technical trade-offs in simple terms. Above all, they are responsible for the result of the whole solution, even if some of its parts have not been developed yet.</p>
+      <p>A useful test is how each role handles a conflict. When a requirement is technically possible but a poor long-term fit, the developer flags the issue, and the architect is the one expected to propose an alternative and defend it.</p>
+
+      <h2 id="skills">The Technical and Strategic Skills Every Salesforce Solution Architect Needs</h2>
+      <p>Salesforce solution architect skills sit at the intersection of depth and breadth. The technical side includes:</p>
+      <ul>
+        <li>Strong Salesforce B2C Commerce knowledge, from the data model to the storefront and the Business Manager configuration</li>
+        <li>System integration patterns and API concepts, including when to use synchronous calls versus asynchronous processing</li>
+        <li>Performance optimization, including caching strategy and page design</li>
+        <li>Security, from data protection to authentication and payment handling</li>
+        <li>Scalability planning for peak events and long-term growth</li>
+      </ul>
+      <p>The strategic dimension is just as crucial. Through business analysis, the architect can distinguish between what the stakeholders are asking for and what they really need. With communication, they can give a recommendation to the executives in the morning and discuss integration contracts with the engineers in the afternoon. Such architectural skills related to B2C Commerce are not gained through programming alone. They are developed when programmers take a broader view of why the system works in a certain way.</p>
+
+      <h2 id="scalable-solutions">Designing Scalable B2C Commerce Solutions Through Integration, Performance, and Architecture</h2>
+      <p>Enterprise B2C Commerce architecture is evaluated under realistic scenarios: a seasonal sale, entering a new market, a merger, bringing in another backend system. Take the case of a retailer who integrates the storefront with an ERP system, a loyalty platform, and a third-party tax provider. In case every product page requests a call from the loyalty platform on the fly, a latency in the loyalty platform means a latency on the storefront side. The architect can cache some non-critical data, detach the call from page rendering, and provide a fallback mechanism.</p>
+      <p>A traffic increase poses questions too. A promotion resulting in twice the traffic will reveal all bottlenecks, e.g., uncacheable pages, heavy custom queries, integration services that cannot cope with the load. Such things are accounted for beforehand by the architects by defining the caching strategy, setting performance budgets, and choosing critical vs non-critical integrations.</p>
+      <p>Maintainability is important as well. When a solution can only be understood by its creator, there is a problem. Delineated customizations, integration patterns, and rationale will ensure the next development team will not break anything while extending the platform. That is what Salesforce architecture best practices really mean – decisions that are still relevant after two years and three teams.</p>
+
+      <h2 id="exam-preparation">Preparing for the Salesforce Certified B2C Solution Architect Exam: Turning Experience Into Expertise</h2>
+      <p>If you've been developing Salesforce B2C Commerce solutions for several years now, you've accumulated quite a lot of the raw material required to pass the Salesforce Certified B2C Solution Architect certification test. What's important here is the way you'll approach it. It's more beneficial to be able to think of possible scenarios and make conclusions on which one to choose, and the test requires precisely such skills from its candidates. Relying on memorization won't do you any good.</p>
+      <p>To begin with, it's necessary to look through the officially approved subjects of the exam and to determine those areas which you are unfamiliar with. For example, a developer who has never thought of a plan for multi-site governance or large-scale integration will face some difficulties. Such structured studying will help him fill in these gaps in his knowledge, and a series of well-structured self-study materials for Salesforce Certified B2C Solution Architect certification can serve as a basis for this.</p>
+      <p>Once you have gone through the material, take the test. The <a href="https://www.study4exam.com/salesforce/b2c-solution-architect" target="_blank" rel="noopener noreferrer"><strong>Salesforce Certified B2C Solution Architect practice test</strong></a> will help you identify the topics you have mastered as well as the topics that require more effort, and whether you can effectively utilize concepts within time constraints. Use the results as your roadmap for future study, and revisit difficult topics in practical project settings.</p>
+      <p>Programming that functions is solution implementation. Planning for a solution is planning for its scalability, integration, failure modes, and evolution in advance of writing any code. It is this shift in thinking, more than anything else, which separates an effective B2C developer from a solution architect.</p>
+    </article>
+    <aside>
+      <h3>In this article</h3>
+      <nav>
+        <a href="#bigger-picture">The bigger picture</a>
+        <a href="#responsibilities">Role responsibilities</a>
+        <a href="#skills">Skills architects need</a>
+        <a href="#scalable-solutions">Designing for scale</a>
+        <a href="#exam-preparation">Exam preparation</a>
+      </nav>
+      <div class="side-cta">
+        <strong>Explore the certification path</strong>
+        <p>Review the Salesforce Certified B2C Solution Architect information and prepare with purpose.</p>
+        <a href="https://www.study4exam.com/salesforce/info/b2c-solution-architect" target="_blank" rel="noopener noreferrer">View exam guide ↗</a>
+      </div>
+    </aside>
+  </main>
+  <footer>© 2026 · CommerceBrief · Salesforce B2C Commerce insights</footer>
+</body>
+</html>
